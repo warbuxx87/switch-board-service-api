@@ -72,6 +72,45 @@ func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken str
 	}
 }
 
+func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFailureApiResponse, error) {
+
+	validateAccessRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.AccessToken,
+	}
+
+	validateAccessRequestModel, validateAccessRequestModelError := json.Marshal(validateAccessRequest)
+
+	if validateAccessRequestModelError != nil {
+		return nil, validateAccessRequestModelError
+	}
+
+	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/validate_access",
+		"application/json", bytes.NewBuffer(validateAccessRequestModel))
+
+	if validateAccessRequestResponseError != nil {
+		return nil, validateAccessRequestResponseError
+	}
+
+	defer func() {
+		closeError := validateAccessRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var successFailureapiResponse SuccessFailureApiResponse
+
+	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&successFailureapiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	return &successFailureapiResponse, nil
+}
+
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
 
 	allExchangesApiRequest := ServiceApiRequest{
