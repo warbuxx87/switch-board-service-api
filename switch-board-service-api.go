@@ -32,12 +32,7 @@ type ExchangeApiModel struct {
 	AccessToken     string `json:"access_token" form:"access_token" query:"access_token"`
 	TempAccessToken string `json:"temp_access_token" form:"temp_access_token" query:"temp_access_token"`
 
-	AuthorizedTradePairs []AuthorizedTradePairApiModel `json:"authorized_trade_pairs" form:"authorized_trade_pairs" query:"authorized_trade_pairs"`
-}
-
-type AuthorizedTradePairApiModel struct {
-	Exchange  ExchangeApiModel  `json:"exchange" form:"exchange" query:"exchange"`
-	TradePair TradePairApiModel `json:"trade_pair" form:"trade_pair" query:"trade_pair"`
+	AuthorizedTradePairs []*TradePairApiModel `json:"authorized_trade_pairs" form:"authorized_trade_pairs" query:"authorized_trade_pairs"`
 }
 
 type AllExchangesApiResponse struct {
