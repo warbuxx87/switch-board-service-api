@@ -1,0 +1,151 @@
+package switch_board_service_api
+
+import (
+	"bytes"
+	"encoding/json"
+	"net/http"
+)
+
+type SwitchBoardServiceApi struct {
+	UUID            string `json:"uuid" form:"uuid" query:"uuid"`
+	AccessToken     string `json:"access_token" form:"access_token" query:"access_token"`
+	TempAccessToken string `json:"temp_access_token" form:"temp_access_token" query:"temp_access_token"`
+	ServiceUrl      string `json:"data_service_url" form:"data_service_url" query:"data_service_url"`
+}
+
+type ServiceApiRequest struct {
+	UUID        string `json:"uuid" form:"uuid" query:"uuid"`
+	AccessToken string `json:"access_token" form:"access_token" query:"access_token"`
+}
+
+type TradePairApiModel struct {
+	UUID           string `json:"uuid" form:"uuid" query:"uuid"`
+	Name           string `json:"name" form:"name" query:"name"`
+	BaseAsset      string `json:"base_asset" form:"base_asset" query:"base_asset"`
+	SecondaryAsset string `json:"secondary_asset" form:"secondary_asset" query:"secondary_asset"`
+}
+
+type ExchangeApiModel struct {
+	UUID            string `json:"uuid" form:"uuid" query:"uuid"`
+	Name            string `json:"name" form:"name" query:"name"`
+	Authorized      bool   `json:"authorized" form:"authorized" query:"authorized"`
+	AccessToken     string `json:"access_token" form:"access_token" query:"access_token"`
+	TempAccessToken string `json:"temp_access_token" form:"temp_access_token" query:"temp_access_token"`
+
+	AuthorizedTradePairs []AuthorizedTradePairApiModel `json:"authorized_trade_pairs" form:"authorized_trade_pairs" query:"authorized_trade_pairs"`
+}
+
+type AuthorizedTradePairApiModel struct {
+	Exchange  ExchangeApiModel  `json:"exchange" form:"exchange" query:"exchange"`
+	TradePair TradePairApiModel `json:"trade_pair" form:"trade_pair" query:"trade_pair"`
+}
+
+type AllExchangesApiResponse struct {
+	Success      bool               `json:"success" form:"success" query:"success"`
+	ErrorMessage string             `json:"error_message" form:"error_message" query:"error_message"`
+	Exchanges    []ExchangeApiModel `json:"exchanges" form:"exchanges" query:"exchanges"`
+}
+
+type AllTradePairsApiResponse struct {
+	Success      bool                `json:"success" form:"success" query:"success"`
+	ErrorMessage string              `json:"error_message" form:"error_message" query:"error_message"`
+	TradePairs   []TradePairApiModel `json:"trade_pairs" form:"trade_pairs" query:"trade_pairs"`
+}
+
+type ExchangeInfoApiResponse struct {
+	Success      bool             `json:"success" form:"success" query:"success"`
+	ErrorMessage string           `json:"error_message" form:"error_message" query:"error_message"`
+	Exchange     ExchangeApiModel `json:"exchange" form:"exchange" query:"exchange"`
+}
+
+type SuccessFailureApiResponse struct {
+	Success      bool   `json:"success" form:"success" query:"success"`
+	ErrorMessage string `json:"error_message" form:"error_message" query:"error_message"`
+}
+
+func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken string) *SwitchBoardServiceApi {
+
+	return &SwitchBoardServiceApi{
+		ServiceUrl:  serviceUrl,
+		UUID:        uuid,
+		AccessToken: accessToken,
+	}
+}
+
+func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
+
+	allExchangesApiRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.AccessToken,
+	}
+
+	allExchangesApiRequestModel, allExchangesApiRequestError := json.Marshal(allExchangesApiRequest)
+
+	if allExchangesApiRequestError != nil {
+		return nil, allExchangesApiRequestError
+	}
+
+	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/service_retrieve_all_exchanges",
+		"application/json", bytes.NewBuffer(allExchangesApiRequestModel))
+
+	if allExchangesRequestResponseError != nil {
+		return nil, allExchangesRequestResponseError
+	}
+
+	defer func() {
+		closeError := allExchangesRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var allExchangesApiResponse AllExchangesApiResponse
+
+	decodeError := json.NewDecoder(allExchangesRequestResponse.Body).Decode(&allExchangesApiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	return &allExchangesApiResponse, nil
+}
+
+func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllTradePairs() (*AllTradePairsApiResponse, error) {
+
+	allExchangesApiRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.AccessToken,
+	}
+
+	allExchangesApiRequestModel, allExchangesApiRequestError := json.Marshal(allExchangesApiRequest)
+
+	if allExchangesApiRequestError != nil {
+		return nil, allExchangesApiRequestError
+	}
+
+	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/service_retrieve_all_trade_pairs",
+		"application/json", bytes.NewBuffer(allExchangesApiRequestModel))
+
+	if allExchangesRequestResponseError != nil {
+		return nil, allExchangesRequestResponseError
+	}
+
+	defer func() {
+		closeError := allExchangesRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var allTradePairsApiResponse AllTradePairsApiResponse
+
+	decodeError := json.NewDecoder(allExchangesRequestResponse.Body).Decode(&allTradePairsApiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	return &allTradePairsApiResponse, nil
+}
