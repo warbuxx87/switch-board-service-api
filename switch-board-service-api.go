@@ -80,7 +80,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 		return nil, validateAccessRequestModelError
 	}
 
-	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/validate_access",
+	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/validate_access",
 		"application/json", bytes.NewBuffer(validateAccessRequestModel))
 
 	if validateAccessRequestResponseError != nil {
@@ -119,7 +119,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges(
 		return nil, allExchangesApiRequestError
 	}
 
-	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/service_retrieve_all_exchanges",
+	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/service/service_retrieve_all_exchanges",
 		"application/json", bytes.NewBuffer(allExchangesApiRequestModel))
 
 	if allExchangesRequestResponseError != nil {
@@ -158,7 +158,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllTradePairs
 		return nil, allExchangesApiRequestError
 	}
 
-	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/action/service_retrieve_all_trade_pairs",
+	allExchangesRequestResponse, allExchangesRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/service/service_retrieve_all_trade_pairs",
 		"application/json", bytes.NewBuffer(allExchangesApiRequestModel))
 
 	if allExchangesRequestResponseError != nil {
