@@ -186,6 +186,47 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 	return &successFailureApiResponse, nil
 }
 
+func (switchBoardServiceApi *SwitchBoardServiceApi) RetrieveExchangeInfo() (*ExchangeInfoApiResponse, error) {
+
+	validateAccessRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.TempAccessToken,
+	}
+
+	validateAccessRequestModel, validateAccessRequestModelError := json.Marshal(validateAccessRequest)
+
+	if validateAccessRequestModelError != nil {
+		return nil, validateAccessRequestModelError
+	}
+
+	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/retrieve_exchange_by_temp_token",
+		"application/json", bytes.NewBuffer(validateAccessRequestModel))
+
+	if validateAccessRequestResponseError != nil {
+		return nil, validateAccessRequestResponseError
+	}
+
+	defer func() {
+		closeError := validateAccessRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var exchangeInfoApiResponse ExchangeInfoApiResponse
+
+	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&exchangeInfoApiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	switchBoardServiceApi.TempAccessToken = exchangeInfoApiResponse.Exchange.TempAccessToken
+
+	return &exchangeInfoApiResponse, nil
+}
+
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
 
 	allExchangesApiRequest := ServiceApiRequest{
