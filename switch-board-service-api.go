@@ -186,7 +186,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 	return &successFailureApiResponse, nil
 }
 
-func (switchBoardServiceApi *SwitchBoardServiceApi) RetrieveExchangeInfo() (*ExchangeInfoApiResponse, error) {
+func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*ExchangeInfoApiResponse, error) {
 
 	validateAccessRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
