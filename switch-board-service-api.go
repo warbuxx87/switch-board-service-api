@@ -95,15 +95,93 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 		}
 	}()
 
-	var successFailureapiResponse SuccessFailureApiResponse
+	var successFailureApiResponse SuccessFailureApiResponse
 
-	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&successFailureapiResponse)
+	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&successFailureApiResponse)
 
 	if decodeError != nil {
 		return nil, decodeError
 	}
 
-	return &successFailureapiResponse, nil
+	return &successFailureApiResponse, nil
+}
+
+func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*ExchangeInfoApiResponse, error) {
+
+	validateAccessRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.AccessToken,
+	}
+
+	validateAccessRequestModel, validateAccessRequestModelError := json.Marshal(validateAccessRequest)
+
+	if validateAccessRequestModelError != nil {
+		return nil, validateAccessRequestModelError
+	}
+
+	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/generate_new_temp_token",
+		"application/json", bytes.NewBuffer(validateAccessRequestModel))
+
+	if validateAccessRequestResponseError != nil {
+		return nil, validateAccessRequestResponseError
+	}
+
+	defer func() {
+		closeError := validateAccessRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var exchangeInfoApiResponse ExchangeInfoApiResponse
+
+	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&exchangeInfoApiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	return &exchangeInfoApiResponse, nil
+}
+
+func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessFailureApiResponse, error) {
+
+	validateAccessRequest := ServiceApiRequest{
+		UUID:        switchBoardServiceApi.UUID,
+		AccessToken: switchBoardServiceApi.AccessToken,
+	}
+
+	validateAccessRequestModel, validateAccessRequestModelError := json.Marshal(validateAccessRequest)
+
+	if validateAccessRequestModelError != nil {
+		return nil, validateAccessRequestModelError
+	}
+
+	validateAccessRequestResponse, validateAccessRequestResponseError := http.Post(switchBoardServiceApi.ServiceUrl+"/v1/revoke_temp_access_token",
+		"application/json", bytes.NewBuffer(validateAccessRequestModel))
+
+	if validateAccessRequestResponseError != nil {
+		return nil, validateAccessRequestResponseError
+	}
+
+	defer func() {
+		closeError := validateAccessRequestResponse.Body.Close()
+
+		if closeError != nil {
+
+		}
+	}()
+
+	var successFailureApiResponse SuccessFailureApiResponse
+
+	decodeError := json.NewDecoder(validateAccessRequestResponse.Body).Decode(&successFailureApiResponse)
+
+	if decodeError != nil {
+		return nil, decodeError
+	}
+
+	return &successFailureApiResponse, nil
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
