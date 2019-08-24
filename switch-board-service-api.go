@@ -142,6 +142,8 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*Exchang
 		return nil, decodeError
 	}
 
+	switchBoardServiceApi.TempAccessToken = exchangeInfoApiResponse.Exchange.TempAccessToken
+
 	return &exchangeInfoApiResponse, nil
 }
 
