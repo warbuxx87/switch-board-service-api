@@ -3,6 +3,7 @@ package switch_board_service_api
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"net/http"
 )
 
@@ -11,6 +12,7 @@ type SwitchBoardServiceApi struct {
 	AccessToken     string `json:"access_token" form:"access_token" query:"access_token"`
 	TempAccessToken string `json:"temp_access_token" form:"temp_access_token" query:"temp_access_token"`
 	ServiceUrl      string `json:"data_service_url" form:"data_service_url" query:"data_service_url"`
+	accessValidated bool
 }
 
 type ServiceApiRequest struct {
@@ -64,6 +66,7 @@ func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken str
 		ServiceUrl:  serviceUrl,
 		UUID:        uuid,
 		AccessToken: accessToken,
+		accessValidated: false,
 	}
 }
 
@@ -102,12 +105,14 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 	if decodeError != nil {
 		return nil, decodeError
 	}
-
+	switchBoardServiceApi.accessValidated = true
 	return &successFailureApiResponse, nil
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*ExchangeInfoApiResponse, error) {
-
+	if !switchBoardServiceApi.accessValidated {
+		return nil, errors.New("access has not been validated")
+	}
 	validateAccessRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
 		AccessToken: switchBoardServiceApi.AccessToken,
@@ -148,7 +153,9 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*Exchang
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessFailureApiResponse, error) {
-
+	if !switchBoardServiceApi.accessValidated {
+		return nil, errors.New("access has not been validated")
+	}
 	validateAccessRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
 		AccessToken: switchBoardServiceApi.AccessToken,
@@ -187,7 +194,9 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*ExchangeInfoApiResponse, error) {
-
+	if !switchBoardServiceApi.accessValidated {
+		return nil, errors.New("access has not been validated")
+	}
 	validateAccessRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
 		AccessToken: switchBoardServiceApi.TempAccessToken,
@@ -228,7 +237,9 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*Exch
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
-
+	if !switchBoardServiceApi.accessValidated {
+		return nil, errors.New("access has not been validated")
+	}
 	allExchangesApiRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
 		AccessToken: switchBoardServiceApi.AccessToken,
@@ -267,7 +278,9 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges(
 }
 
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllTradePairs() (*AllTradePairsApiResponse, error) {
-
+	if !switchBoardServiceApi.accessValidated {
+		return nil, errors.New("access has not been validated")
+	}
 	allExchangesApiRequest := ServiceApiRequest{
 		UUID:        switchBoardServiceApi.UUID,
 		AccessToken: switchBoardServiceApi.AccessToken,
