@@ -93,7 +93,7 @@ func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken str
 // @Accept  json
 // @Produce  json
 // @Tags Public
-// @Param validateAccessRequest body ServiceApiRequest true "Exchange or Service Access Credentials"
+// @Param validate_access body validateAccessRequest true "Validates exchanges and service credentials"
 // @Success 200 {object} SuccessFailureApiResponse ""
 // @Failure 200 {object} SuccessFailureApiResponse ""
 // @Router /v1/validate_access [post]
@@ -142,7 +142,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 // @Accept  json
 // @Produce  json
 // @Tags Public
-// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
+// @Param generate_new_temp_token body ServiceApiRequest true "Generate a new temp token for a exchange"
 // @Success 200 {object} ExchangeInfoApiResponse ""
 // @Failure 200 {object} ExchangeInfoApiResponse ""
 // @Router /v1/generate_new_temp_token [post]
@@ -195,7 +195,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*Exchang
 // @Accept  json
 // @Produce  json
 // @Tags Private
-// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
+// @Param revoke_temp_access_token body ServiceApiRequest true "Revokes an exchanges temp access token"
 // @Success 200 {object} SuccessFailureApiResponse ""
 // @Failure 200 {object} SuccessFailureApiResponse ""
 // @Router /v1/revoke_temp_access_token [post]
@@ -246,7 +246,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 // @Accept  json
 // @Produce  json
 // @Tags Exchange
-// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
+// @Param retrieve_exchange_by_temp_token body ServiceApiRequest true "Retrieves all exchanges and exchange information"
 // @Success 200 {object} ExchangeInfoApiResponse ""
 // @Failure 200 {object} ExchangeInfoApiResponse ""
 // @Router /v1/action/retrieve_exchange_by_temp_token [post]

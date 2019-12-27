@@ -95,8 +95,8 @@
                 "summary": "Retrieve exchange info by temp token .",
                 "parameters": [
                     {
-                        "description": "Request Authenticated",
-                        "name": "validateAccessRequest",
+                        "description": "Retrieves all exchanges and exchange information",
+                        "name": "retrieve_exchange_by_temp_token",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -130,8 +130,8 @@
                 "summary": "Generate a new temp token for a exchange",
                 "parameters": [
                     {
-                        "description": "Request Authenticated",
-                        "name": "validateAccessRequest",
+                        "description": "Generate a new temp token for a exchange",
+                        "name": "generate_new_temp_token",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -165,8 +165,8 @@
                 "summary": "Revokes an exchanges temp access token",
                 "parameters": [
                     {
-                        "description": "Request Authenticated",
-                        "name": "validateAccessRequest",
+                        "description": "Revokes an exchanges temp access token",
+                        "name": "revoke_temp_access_token",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -200,13 +200,13 @@
                 "summary": "Validates exchanges and service credentials",
                 "parameters": [
                     {
-                        "description": "Exchange or Service Access Credentials",
-                        "name": "validateAccessRequest",
+                        "description": "Validates exchanges and service credentials",
+                        "name": "validate_access",
                         "in": "body",
                         "required": true,
                         "schema": {
                             "type": "object",
-                            "$ref": "#/definitions/ServiceApiRequest"
+                            "$ref": "#/definitions/validateAccessRequest"
                         }
                     }
                 ],

@@ -127,9 +127,9 @@ paths:
       - application/json
       description: Retrieves all exchanges and exchange information
       parameters:
-      - description: Request Authenticated
+      - description: Retrieves all exchanges and exchange information
         in: body
-        name: validateAccessRequest
+        name: retrieve_exchange_by_temp_token
         required: true
         schema:
           $ref: '#/definitions/ServiceApiRequest'
@@ -150,9 +150,9 @@ paths:
       - application/json
       description: Generate a new temp token for a exchange
       parameters:
-      - description: Request Authenticated
+      - description: Generate a new temp token for a exchange
         in: body
-        name: validateAccessRequest
+        name: generate_new_temp_token
         required: true
         schema:
           $ref: '#/definitions/ServiceApiRequest'
@@ -173,9 +173,9 @@ paths:
       - application/json
       description: Revokes an exchanges temp access token
       parameters:
-      - description: Request Authenticated
+      - description: Revokes an exchanges temp access token
         in: body
-        name: validateAccessRequest
+        name: revoke_temp_access_token
         required: true
         schema:
           $ref: '#/definitions/ServiceApiRequest'
@@ -196,12 +196,12 @@ paths:
       - application/json
       description: Validates exchanges and service credentials
       parameters:
-      - description: Exchange or Service Access Credentials
+      - description: Validates exchanges and service credentials
         in: body
-        name: validateAccessRequest
+        name: validate_access
         required: true
         schema:
-          $ref: '#/definitions/ServiceApiRequest'
+          $ref: '#/definitions/validateAccessRequest'
           type: object
       produces:
       - application/json
