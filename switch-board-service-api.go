@@ -93,7 +93,7 @@ func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken str
 // @Accept  json
 // @Produce  json
 // @Tags Public
-// @Param exchangeAccessCredentialForm body SwitchBoardServiceApi true "Exchange Access Credentials"
+// @Param validateAccessRequest body ServiceApiRequest true "Exchange or Service Access Credentials"
 // @Success 200 {object} SuccessFailureApiResponse ""
 // @Failure 200 {object} SuccessFailureApiResponse ""
 // @Router /v1/validate_access [post]
@@ -142,7 +142,7 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 // @Accept  json
 // @Produce  json
 // @Tags Public
-// @Param exchangeAccessCredentialsForm body AccessCredentialsForm true "Exchange Access Credentials"
+// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
 // @Success 200 {object} ExchangeInfoApiResponse ""
 // @Failure 200 {object} ExchangeInfoApiResponse ""
 // @Router /v1/generate_new_temp_token [post]
@@ -194,8 +194,8 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*Exchang
 // @Description Revokes an exchanges temp access token
 // @Accept  json
 // @Produce  json
-// @Tags Public
-// @Param exchangeAccessCredentialsForm body AccessCredentialsForm true "Exchange Access Credentials"
+// @Tags Private
+// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
 // @Success 200 {object} SuccessFailureApiResponse ""
 // @Failure 200 {object} SuccessFailureApiResponse ""
 // @Router /v1/revoke_temp_access_token [post]
@@ -246,9 +246,9 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 // @Accept  json
 // @Produce  json
 // @Tags Exchange
-// @Param exchangeAccessCredentialsForm body forms.AccessCredentialsForm true "Exchange Access Credentials"
-// @Success 200 {object} responses.ExchangeInfoResponse ""
-// @Failure 200 {object} responses.ExchangeInfoResponse ""
+// @Param validateAccessRequest body ServiceApiRequest true "Request Authenticated"
+// @Success 200 {object} ExchangeInfoApiResponse ""
+// @Failure 200 {object} ExchangeInfoApiResponse ""
 // @Router /v1/action/retrieve_exchange_by_temp_token [post]
 func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*ExchangeInfoApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
@@ -300,8 +300,8 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*Exch
 // @Produce  json
 // @Tags Exchange
 // @Param Authorization header string true "Authentication header"
-// @Success 200 {object} responses.AllExchangesResponse ""
-// @Failure 200 {object} responses.AllExchangesResponse ""
+// @Success 200 {object} AllExchangesApiResponse ""
+// @Failure 200 {object} AllExchangesApiResponse ""
 // @Router /v1/action/retrieve_all_exchanges [get]
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
@@ -351,8 +351,8 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges(
 // @Produce  json
 // @Tags TradePair
 // @Param Authorization header string true "Authentication header"
-// @Success 200 {object} responses.AllTradePairsResponse ""
-// @Failure 200 {object} responses.AllTradePairsResponse ""
+// @Success 200 {object} AllTradePairsApiResponse ""
+// @Failure 200 {object} AllTradePairsApiResponse ""
 // @Router /v1/action/retrieve_all_trade_pairs [get]
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllTradePairs() (*AllTradePairsApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {

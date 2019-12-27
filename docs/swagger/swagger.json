@@ -1,0 +1,336 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This service manages the authorization for exchanges and trade pairs",
+        "title": "Alkemi - Switch Board Service API",
+        "contact": {
+            "name": "Alkemi",
+            "url": "https://alkemi.network",
+            "email": "dev@alkemi.ai"
+        },
+        "license": {
+            "name": "Proprietary"
+        },
+        "version": "1.0"
+    },
+    "host": "switchboard-api.alkemi.tech",
+    "basePath": "/",
+    "paths": {
+        "/v1/action/retrieve_all_exchanges": {
+            "get": {
+                "description": "Retrieves all exchanges and exchange information",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Exchange"
+                ],
+                "summary": "Retrieve all exchanges .",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.AllExchangesApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/action/retrieve_all_trade_pairs": {
+            "get": {
+                "description": "Retrieves all trade pair entries",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "TradePair"
+                ],
+                "summary": "Retrieve all trade pairs .",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.AllTradePairsApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/action/retrieve_exchange_by_temp_token": {
+            "post": {
+                "description": "Retrieves all exchanges and exchange information",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Exchange"
+                ],
+                "summary": "Retrieve exchange info by temp token .",
+                "parameters": [
+                    {
+                        "description": "Request Authenticated",
+                        "name": "validateAccessRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/ServiceApiRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.ExchangeInfoApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/generate_new_temp_token": {
+            "post": {
+                "description": "Generate a new temp token for a exchange",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Generate a new temp token for a exchange",
+                "parameters": [
+                    {
+                        "description": "Request Authenticated",
+                        "name": "validateAccessRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/ServiceApiRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.ExchangeInfoApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/revoke_temp_access_token": {
+            "post": {
+                "description": "Revokes an exchanges temp access token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Private"
+                ],
+                "summary": "Revokes an exchanges temp access token",
+                "parameters": [
+                    {
+                        "description": "Request Authenticated",
+                        "name": "validateAccessRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/ServiceApiRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.SuccessFailureApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/validate_access": {
+            "post": {
+                "description": "Validates exchanges and service credentials",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Validates exchanges and service credentials",
+                "parameters": [
+                    {
+                        "description": "Exchange or Service Access Credentials",
+                        "name": "validateAccessRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/ServiceApiRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/switch_board_service_api.SuccessFailureApiResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "switch_board_service_api.AllExchangesApiResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "exchanges": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/switch_board_service_api.ExchangeApiModel"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "switch_board_service_api.AllTradePairsApiResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "trade_pairs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/switch_board_service_api.TradePairApiModel"
+                    }
+                }
+            }
+        },
+        "switch_board_service_api.ExchangeApiModel": {
+            "type": "object",
+            "properties": {
+                "access_token": {
+                    "type": "string"
+                },
+                "authorized": {
+                    "type": "boolean"
+                },
+                "exchange_authorized_trade_pairs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/switch_board_service_api.TradePairApiModel"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "temp_access_token": {
+                    "type": "string"
+                },
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "switch_board_service_api.ExchangeInfoApiResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "exchange": {
+                    "type": "object",
+                    "$ref": "#/definitions/switch_board_service_api.ExchangeApiModel"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "switch_board_service_api.SuccessFailureApiResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "switch_board_service_api.TradePairApiModel": {
+            "type": "object",
+            "properties": {
+                "base_asset": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "secondary_asset": {
+                    "type": "string"
+                },
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}
