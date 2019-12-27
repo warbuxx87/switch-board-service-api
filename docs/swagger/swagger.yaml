@@ -1,0 +1,221 @@
+basePath: /
+definitions:
+  switch_board_service_api.AllExchangesApiResponse:
+    properties:
+      error_message:
+        type: string
+      exchanges:
+        items:
+          $ref: '#/definitions/switch_board_service_api.ExchangeApiModel'
+        type: array
+      success:
+        type: boolean
+    type: object
+  switch_board_service_api.AllTradePairsApiResponse:
+    properties:
+      error_message:
+        type: string
+      success:
+        type: boolean
+      trade_pairs:
+        items:
+          $ref: '#/definitions/switch_board_service_api.TradePairApiModel'
+        type: array
+    type: object
+  switch_board_service_api.ExchangeApiModel:
+    properties:
+      access_token:
+        type: string
+      authorized:
+        type: boolean
+      exchange_authorized_trade_pairs:
+        items:
+          $ref: '#/definitions/switch_board_service_api.TradePairApiModel'
+        type: array
+      name:
+        type: string
+      temp_access_token:
+        type: string
+      uuid:
+        type: string
+    type: object
+  switch_board_service_api.ExchangeInfoApiResponse:
+    properties:
+      error_message:
+        type: string
+      exchange:
+        $ref: '#/definitions/switch_board_service_api.ExchangeApiModel'
+        type: object
+      success:
+        type: boolean
+    type: object
+  switch_board_service_api.SuccessFailureApiResponse:
+    properties:
+      error_message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  switch_board_service_api.TradePairApiModel:
+    properties:
+      base_asset:
+        type: string
+      name:
+        type: string
+      secondary_asset:
+        type: string
+      uuid:
+        type: string
+    type: object
+host: switchboard-api.alkemi.tech
+info:
+  contact:
+    email: dev@alkemi.ai
+    name: Alkemi
+    url: https://alkemi.network
+  description: This service manages the authorization for exchanges and trade pairs
+  license:
+    name: Proprietary
+  title: Alkemi - Switch Board Service API
+  version: "1.0"
+paths:
+  /v1/action/retrieve_all_exchanges:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all exchanges and exchange information
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.AllExchangesApiResponse'
+      summary: Retrieve all exchanges .
+      tags:
+      - Exchange
+  /v1/action/retrieve_all_trade_pairs:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all trade pair entries
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.AllTradePairsApiResponse'
+      summary: Retrieve all trade pairs .
+      tags:
+      - TradePair
+  /v1/action/retrieve_exchange_by_temp_token:
+    post:
+      consumes:
+      - application/json
+      description: Retrieves all exchanges and exchange information
+      parameters:
+      - description: Request Authenticated
+        in: body
+        name: validateAccessRequest
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceApiRequest'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.ExchangeInfoApiResponse'
+      summary: Retrieve exchange info by temp token .
+      tags:
+      - Exchange
+  /v1/generate_new_temp_token:
+    post:
+      consumes:
+      - application/json
+      description: Generate a new temp token for a exchange
+      parameters:
+      - description: Request Authenticated
+        in: body
+        name: validateAccessRequest
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceApiRequest'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.ExchangeInfoApiResponse'
+      summary: Generate a new temp token for a exchange
+      tags:
+      - Public
+  /v1/revoke_temp_access_token:
+    post:
+      consumes:
+      - application/json
+      description: Revokes an exchanges temp access token
+      parameters:
+      - description: Request Authenticated
+        in: body
+        name: validateAccessRequest
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceApiRequest'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.SuccessFailureApiResponse'
+      summary: Revokes an exchanges temp access token
+      tags:
+      - Private
+  /v1/validate_access:
+    post:
+      consumes:
+      - application/json
+      description: Validates exchanges and service credentials
+      parameters:
+      - description: Exchange or Service Access Credentials
+        in: body
+        name: validateAccessRequest
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceApiRequest'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/switch_board_service_api.SuccessFailureApiResponse'
+      summary: Validates exchanges and service credentials
+      tags:
+      - Public
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
