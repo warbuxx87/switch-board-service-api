@@ -60,16 +60,43 @@ type SuccessFailureApiResponse struct {
 	ErrorMessage string `json:"error_message" form:"error_message" query:"error_message"`
 }
 
+// @title Alkemi - Switch Board Service API
+// @version 1.0
+// @description This service manages the authorization for exchanges and trade pairs
+
+// @contact.name Alkemi
+// @contact.url https://alkemi.network
+// @contact.email dev@alkemi.ai
+
+// @license.name Proprietary
+// @license.url
+
+// @securityDefinitions.apikey ApiKeyAuth
+// @in header
+// @name Authorization
+
+// @host switchboard-api.alkemi.tech
+// @BasePath /
 func CreateSwitchBoardServiceApi(serviceUrl string, uuid string, accessToken string) *SwitchBoardServiceApi {
 
 	return &SwitchBoardServiceApi{
-		ServiceUrl:  serviceUrl,
-		UUID:        uuid,
-		AccessToken: accessToken,
+		ServiceUrl:      serviceUrl,
+		UUID:            uuid,
+		AccessToken:     accessToken,
 		accessValidated: false,
 	}
 }
 
+// Validate Access Credentials for Exchanges and Services godoc
+// @Summary Validates exchanges and service credentials
+// @Description Validates exchanges and service credentials
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param exchangeAccessCredentialForm body SwitchBoardServiceApi true "Exchange Access Credentials"
+// @Success 200 {object} SuccessFailureApiResponse ""
+// @Failure 200 {object} SuccessFailureApiResponse ""
+// @Router /v1/validate_access [post]
 func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFailureApiResponse, error) {
 
 	validateAccessRequest := ServiceApiRequest{
@@ -109,6 +136,16 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ValidateAccess() (*SuccessFa
 	return &successFailureApiResponse, nil
 }
 
+// Generate New Temp Token godoc
+// @Summary Generate a new temp token for a exchange
+// @Description Generate a new temp token for a exchange
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param exchangeAccessCredentialsForm body AccessCredentialsForm true "Exchange Access Credentials"
+// @Success 200 {object} ExchangeInfoApiResponse ""
+// @Failure 200 {object} ExchangeInfoApiResponse ""
+// @Router /v1/generate_new_temp_token [post]
 func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*ExchangeInfoApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
 		return nil, errors.New("access has not been validated")
@@ -152,6 +189,16 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestTempToken() (*Exchang
 	return &exchangeInfoApiResponse, nil
 }
 
+// Revoke Temp Token godoc
+// @Summary Revokes an exchanges temp access token
+// @Description Revokes an exchanges temp access token
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param exchangeAccessCredentialsForm body AccessCredentialsForm true "Exchange Access Credentials"
+// @Success 200 {object} SuccessFailureApiResponse ""
+// @Failure 200 {object} SuccessFailureApiResponse ""
+// @Router /v1/revoke_temp_access_token [post]
 func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessFailureApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
 		return nil, errors.New("access has not been validated")
@@ -193,6 +240,16 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RevokeTempToken() (*SuccessF
 	return &successFailureApiResponse, nil
 }
 
+// Retrieve Exchange Info By Exchange Temp Token Entries godoc
+// @Summary Retrieve exchange info by temp token .
+// @Description Retrieves all exchanges and exchange information
+// @Accept  json
+// @Produce  json
+// @Tags Exchange
+// @Param exchangeAccessCredentialsForm body forms.AccessCredentialsForm true "Exchange Access Credentials"
+// @Success 200 {object} responses.ExchangeInfoResponse ""
+// @Failure 200 {object} responses.ExchangeInfoResponse ""
+// @Router /v1/action/retrieve_exchange_by_temp_token [post]
 func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*ExchangeInfoApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
 		return nil, errors.New("access has not been validated")
@@ -236,6 +293,16 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) RequestExchangeInfo() (*Exch
 	return &exchangeInfoApiResponse, nil
 }
 
+// Retrieve All Exchange Entries godoc
+// @Summary Retrieve all exchanges .
+// @Description Retrieves all exchanges and exchange information
+// @Accept  json
+// @Produce  json
+// @Tags Exchange
+// @Param Authorization header string true "Authentication header"
+// @Success 200 {object} responses.AllExchangesResponse ""
+// @Failure 200 {object} responses.AllExchangesResponse ""
+// @Router /v1/action/retrieve_all_exchanges [get]
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges() (*AllExchangesApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
 		return nil, errors.New("access has not been validated")
@@ -277,6 +344,16 @@ func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllExchanges(
 	return &allExchangesApiResponse, nil
 }
 
+// Retrieve All Trade Pair Entries godoc
+// @Summary Retrieve all trade pairs .
+// @Description Retrieves all trade pair entries
+// @Accept  json
+// @Produce  json
+// @Tags TradePair
+// @Param Authorization header string true "Authentication header"
+// @Success 200 {object} responses.AllTradePairsResponse ""
+// @Failure 200 {object} responses.AllTradePairsResponse ""
+// @Router /v1/action/retrieve_all_trade_pairs [get]
 func (switchBoardServiceApi *SwitchBoardServiceApi) ServiceRetrieveAllTradePairs() (*AllTradePairsApiResponse, error) {
 	if !switchBoardServiceApi.accessValidated {
 		return nil, errors.New("access has not been validated")
