@@ -68,7 +68,7 @@ type SuccessFailureApiResponse struct {
 // @contact.url https://alkemi.network
 // @contact.email dev@alkemi.ai
 
-// @license.name Proprietary
+// @license.name MIT
 // @license.url
 
 // @securityDefinitions.apikey ApiKeyAuth
